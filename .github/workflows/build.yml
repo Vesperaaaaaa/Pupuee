@@ -12,10 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o Pupue_project_autoclose.zip
-      - run: echo "android { compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }; kotlinOptions { jvmTarget = '17' } }" >> Pupue/app/build.gradle
-      - run: gradle -p Pupue assembleDebug
+      - run: unzip -o pupue.zip
+      - run: gradle -p pupue assembleDebug
+      - run: cp pupue/app/build/outputs/apk/debug/app-debug.apk pupue.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Pupue-apk
-          path: Pupue/app/build/outputs/apk/debug/app-debug.apk
+          name: pupue
+          path: pupue.apk
